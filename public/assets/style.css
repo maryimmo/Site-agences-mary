@@ -239,3 +239,4 @@ form label.puce{display:block;position:relative;flex:1 1 180px;cursor:pointer}
  .comparatif td strong{font-size:1.15rem}
  .comparatif .btn{padding:.5rem .1rem;font-size:.72rem;width:100%}
 }
+.service ul{max-width:46rem}.service .actions{margin-top:1.4rem}.calcul .carres{margin:.8rem 0}

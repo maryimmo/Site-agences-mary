@@ -76,9 +76,16 @@ const accueil = `
   <p class="mentions">Les visuels « après » sont des projections 3D, et non des photographies de travaux réalisés.</p>
   <p class="actions centre"><a class="btn" href="/realisations">Découvrir les réalisations</a></p>
 </section>
+<section class="bloc fonce service">
+  <h2>Plus qu’une image : un service</h2>
+  <p class="grand">Votre agence travaille main dans la main avec une décoratrice d’intérieur.</p>
+  <p>Un accompagnement humain et personnalisé à mettre en avant auprès de vos vendeurs : un levier supplémentaire pour vos prises de mandat en exclusivité.</p>
+  <ul class="carres"><li>Un accompagnement possible sur place</li><li>Des projections réajustées selon les goûts de l’acquéreur, pour l’aider à se décider</li><li>Un relais jusqu’après la remise des clés, que je gère directement</li></ul>
+  <p class="actions"><a class="btn clair" href="/processus#apres">Voir mon accompagnement</a></p>
+</section>
 <section class="bloc benefices">
   <h2>Ce que votre agence y gagne</h2>
-  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Aider les acquéreurs à se projeter</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
+  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Aider les acquéreurs à se projeter</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Appuyer vos prises de mandat en exclusivité</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
   <p class="actions"><a class="btn" href="/formules">Découvrir les formules</a></p>
 </section>
 <section class="bloc rubriques">
@@ -128,7 +135,7 @@ const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre
   ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 4 jours ouvrés (Starter), sous 7 jours ouvrés (Complet), sous 5 jours ouvrés avec un abonnement.'],
   ['La suite', 'Avec un abonnement, de nouveaux biens chaque mois.'],
 ].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-<div class="calcul"><h3>Et après la projection ?</h3><p>Si l’acquéreur souhaite concrétiser son projet, je peux l’accompagner plus loin : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</p></div>${deplacement}</section>${suite('/formules', 'Voir les formules')}`;
+<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul><p><strong>Je prends le relais</strong> : votre agence n’a pas ce suivi à gérer.</p></div>${deplacement}</section>${suite('/formules', 'Voir les formules')}`;
 
 const TYPES = [
   ['chambre-avant', 'Appartement ou maison vide', 'Donner des repères de volume et d’usage.'],
