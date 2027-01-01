@@ -51,10 +51,8 @@ const RUBRIQUES = [
   ['qui-suis-je', 'À propos', 'À propos', 'Mon approche et mon parcours', icone('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')],
   ['professionnelle-ou-ia', 'Mon expertise', 'Mon expertise', 'Comprendre la différence', icone('<path d="M4 20l11-11 3 3L7 23zM13 11l3 3M18 2v4M16 4h4M7 3v4M5 5h4"/>')],
   ['processus', 'Comment ça marche ?', 'Comment ça marche ?', 'Comment ça fonctionne', icone('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v5.5a2 2 0 0 0 2 2H14"/>')],
-  ['biens', 'Pour quels biens ?', 'Pour quels biens ?', 'Les biens concernés', icone('<path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/>')],
-  ['realisations', 'Réalisations', 'Réalisations', 'Avant / après et projections', icone('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M3 17l4-4 6 6"/><circle cx="12" cy="11" r="1"/>')],
-  ['formules', 'Tarifs', 'Formules et tarifs', 'Les offres disponibles', icone('<path d="M3 4v7l10 10 8-8L11 3H4z"/><circle cx="7.5" cy="7.5" r="1"/>')],
-  ['abonnements', 'Abonnements', 'Fonctionnement des abonnements', 'Quota, facturation, engagement', icone('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
+  ['realisations', 'Réalisations', 'Réalisations', 'Avant / après, et pour quels biens', icone('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M3 17l4-4 6 6"/><circle cx="12" cy="11" r="1"/>')],
+  ['formules', 'Tarifs', 'Formules et tarifs', 'Offres et fonctionnement des abonnements', icone('<path d="M3 4v7l10 10 8-8L11 3H4z"/><circle cx="7.5" cy="7.5" r="1"/>')],
 ];
 const entete = (sur, titre, chapo) => `<div class="titre-page"><p class="surtitre">${sur}</p><h1>${titre}</h1>${chapo ? `<p class="chapo">${chapo}</p>` : ''}</div>`;
 const suite = (href, texte) => `<section class="bloc suite-page"><a class="btn" href="${href}">${texte} →</a> <a class="btn contour" href="/">Retour à l’accueil</a></section>`;
@@ -70,28 +68,24 @@ const accueil = `
   </div>
   <div class="hero-visuel"><figure>${image('sejour-ouvert', 'Projection d’un séjour ouvert sur cuisine, mur terracotta et canapé clair', true)}</figure><span class="forme f1" aria-hidden="true"></span><span class="forme f2" aria-hidden="true"></span></div>
 </section>
-<section class="bloc apercu-av">
-  <h2>Avant / après</h2>
-  <div class="paire"><figure>${image('cuisine-avant', 'Cuisine d’origine en bois')}<span class="etiquette">Avant</span></figure><figure>${image('cuisine-apres', 'Projection : cuisine blanche ouverte avec îlot')}<span class="etiquette">Après</span></figure></div>
-  <div class="paire"><figure>${image('chambre-avant', 'Pièce vide avec sol usé')}<span class="etiquette">Avant</span></figure><figure>${image('chambre-apres', 'Projection : chambre avec espace dressing')}<span class="etiquette">Après</span></figure></div>
-  <p class="mentions">Les visuels « après » sont des projections 3D, et non des photographies de travaux réalisés.</p>
-  <p class="actions centre"><a class="btn" href="/realisations">Découvrir les réalisations</a></p>
-</section>
-<section class="bloc fonce service">
-  <h2>Plus qu’une image : un service</h2>
-  <p class="grand">Votre agence travaille main dans la main avec une décoratrice d’intérieur.</p>
-  <p>Un accompagnement humain et personnalisé à mettre en avant auprès de vos vendeurs : un levier supplémentaire pour vos prises de mandat en exclusivité.</p>
-  <ul class="carres"><li>Un accompagnement possible sur place</li><li>Des projections réajustées selon les goûts de l’acquéreur, pour l’aider à se décider</li><li>Un relais jusqu’après la remise des clés, que je gère directement</li></ul>
-  <p class="actions"><a class="btn clair" href="/processus#apres">Voir mon accompagnement</a></p>
-</section>
-<section class="bloc benefices">
-  <h2>Ce que votre agence y gagne</h2>
-  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Aider les acquéreurs à se projeter</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Appuyer vos prises de mandat en exclusivité</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
-  <p class="actions"><a class="btn" href="/formules">Découvrir les formules</a></p>
-</section>
 <section class="bloc rubriques">
   <h2>Explorez mes rubriques</h2>
   <div class="tuiles">${RUBRIQUES.map(([u, , t, d, i]) => `<a class="tuile" href="/${u}">${i}<strong>${t}</strong><span>${d}</span></a>`).join('')}</div>
+</section>
+<section class="bloc fonce service">
+  <h2>Ce que votre agence y gagne</h2>
+  <div class="atouts">
+    <div><h3>Un levier supplémentaire pour la prise de mandat exclusif</h3><p>Vous proposez à vos vendeurs de travailler main dans la main avec une décoratrice d’intérieur.</p></div>
+    <div><h3>Un accompagnement humain qui fait la différence</h3><p>Avec moi, vous ne laissez pas votre client seul face à une image. En cas de doute, je peux vous accompagner lors d’une contre-visite, pour confirmer son projet et l’aider à prendre sa décision. <strong>La contre-visite est offerte.</strong></p></div>
+  </div>
+  <p class="actions"><a class="btn clair" href="/processus#apres">Voir mon accompagnement</a></p>
+</section>
+<section class="bloc benefices">
+  <h2>Et aussi</h2>
+  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Aider les acquéreurs à se projeter</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
+  <p class="actions"><a class="btn" href="/formules">Découvrir les formules</a></p>
+</section>
+<section class="bloc rubriques">
   ${blocQuiz}
   <a class="tuile large-tuile" href="/collaboration"><strong>Débutons notre collaboration</strong><span>Un projet, une question ou une envie de partenariat ?</span><em>Me contacter / Souscrire →</em></a>
 </section>`;
@@ -136,7 +130,7 @@ const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre
   ['Mise en scène digitale', 'Je produis des images réalistes HD.'],
   ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 4 jours ouvrés (Starter), sous 7 jours ouvrés (Complet), sous 5 jours ouvrés avec un abonnement.'],
 ].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul><p><strong>Je prends le relais</strong> : votre agence n’a pas ce suivi à gérer.</p></div>${deplacement}</section>${suite('/biens', 'Pour quels biens ?')}`;
+<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé, pour l’aider à confirmer son projet. La contre-visite est offerte.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul></div>${deplacement}</section>${suite('/realisations', 'Voir les réalisations')}`;
 
 const TYPES = [
   ['chambre-avant', 'Appartement ou maison vide', 'Donner des repères de volume et d’usage.'],
@@ -145,34 +139,19 @@ const TYPES = [
   ['chambre-apres', 'Mauvaise distribution', 'Repenser les espaces et les circulations.'],
   ['salon-ocre', 'Logement difficile à valoriser', 'Renouveler sa présentation.'],
 ];
-const biens = `${entete('Pour quels biens ?', 'Des biens à révéler', 'Pour la vente comme pour la location.')}
-<section class="bloc"><div class="grille trois">${TYPES.map(([, t, d]) => `<article class="argument"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
-<div class="bloc-quiz"><h2>Un doute sur le potentiel d’un bien ?</h2><p>Envoyez-moi quelques photos et nous verrons ensemble ce qu’il est possible de faire.</p><a class="btn clair" href="mailto:${h(C.email)}?subject=${encodeURIComponent('Photos d’un bien à étudier')}">Envoyer mes photos par e-mail</a></div></section>
-
-${suite('/realisations', 'Voir les réalisations')}`;
+const biens = `<section class="bloc" id="biens"><h2>Pour quels biens ?</h2><p>Pour la vente comme pour la location.</p><div class="grille trois">${TYPES.map(([, t, d]) => `<article class="argument"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+<div class="bloc-quiz"><h2>Un doute sur le potentiel d’un bien ?</h2><p>Envoyez-moi quelques photos et nous verrons ensemble ce qu’il est possible de faire.</p><a class="btn clair" href="mailto:${h(C.email)}?subject=${encodeURIComponent('Photos d’un bien à étudier')}">Envoyer mes photos par e-mail</a></div></section>`;
 
 const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et projections.')}
 <section id="realisations" class="bloc">
   
   <p>Touchez une image pour l’agrandir.</p>
   <article class="projet">
-    <h3>Maison familiale de 78 m² : de « à vendre » à une offre acceptée</h3>
-    <ol class="recit">
-      <li><b>Le problème initial</b> Gros besoin de rénovation.</li>
-      <li><b>La projection proposée</b> En accord avec le client : un îlot central et une pièce ouverte.</li>
-      <li><b>Les choix d’aménagement</b> Une cuisine blanche ouverte avec îlot, du parquet, des espaces valorisés et délimités.</li>
-      <li><b>Le bénéfice</b> Suite à cette projection, le client qui hésitait s’est positionné et a fait une offre, qui a été acceptée. Il a ensuite reçu un dossier déco complet et personnalisé.</li>
-    </ol>
+    <h3>Cuisine</h3>
     <div class="paire">${zoom('cuisine-avant','Cuisine d’origine en bois avec carrelage mural','Cuisine — avant','Avant')+zoom('cuisine-apres','Projection : cuisine blanche ouverte avec îlot et parquet','Cuisine — projection','Après')}</div>
   </article>
   <article class="projet">
-    <h3>Création d’une chambre avec espace dressing</h3>
-    <ol class="recit">
-      <li><b>Le problème initial</b> Pièce vide, froide, pas en très bon état.</li>
-      <li><b>La projection proposée</b> Une chambre avec espace dressing.</li>
-      <li><b>Les choix d’aménagement</b> Un claustra en bois sépare le couchage du dressing, des couleurs chaudes.</li>
-      <li><b>Le bénéfice</b> L’acquéreur visualise tout de suite ce que la pièce peut devenir.</li>
-    </ol>
+    <h3>Chambre avec espace dressing</h3>
     <div class="paire">${zoom('chambre-avant','Pièce vide avec sol usé et fenêtre','Chambre — avant','Avant')+zoom('chambre-apres','Projection : chambre avec claustra bois et dressing','Chambre avec dressing — projection','Après')}</div>
   </article>
   ${[['sam','Séjour et salle à manger'],['sdb','Salle de bains'],['bureau','Chambre avec coin bureau']].map(([n, t]) => `<article class="projet"><h3>${t}</h3><div class="paire">${zoom(n+'-avant', t+' avant', t+' — avant', 'Avant')+zoom(n+'-apres', 'Projection : '+t.toLowerCase(), t+' — projection', 'Après')}</div></article>`).join('\n  ')}
@@ -182,6 +161,8 @@ const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et pr
     ${zoom('salon-cheminee','Séjour vert pâle avec cheminée et canapés crème','Séjour avec cheminée')}
     ${zoom('salon-ocre','Salon avec canapé ocre et papier peint forêt','Salon au canapé ocre')}
     ${zoom('sejour-ouvert','Séjour ouvert avec cuisine et mur terracotta','Séjour ouvert sur la cuisine')}
+    ${zoom('studio-claustra','Projection : studio avec coin salon et coin nuit séparés par un claustra en bois','Studio avec coin nuit séparé')}
+    ${zoom('chambre-blanche','Projection : chambre claire avec lit banquette, bibliothèque et dressing','Chambre avec rangements')}
   </div>
   <p class="mentions">Les visuels « après » sont des projections 3D d’aménagement, et non des photographies de travaux réalisés.</p>
 </section>
@@ -191,7 +172,7 @@ const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et pr
   <figure><img alt=""><figcaption></figcaption></figure>
   <div><button type="button" data-a="prec">← Précédent</button><button type="button" data-a="suiv">Suivant →</button></div>
 </dialog>
-${suite('/formules', 'Voir les formules')}`;
+${biens}${suite('/formules', 'Voir les formules')}`;
 
 const non = '<span class="non" aria-label="Non inclus">—</span>', oui = t => `<span class="oui" aria-label="Inclus">✓</span>${t ? `<small>${t}</small>` : ''}`;
 function tableau() {
@@ -230,6 +211,20 @@ function tableau() {
   <p class="actions centre"><button type="button" class="btn" data-quiz>Je ne sais pas quelle formule choisir</button></p></section>`;
 }
 
+const abonnements = `<section class="bloc regles" id="abonnements">
+  <p class="surtitre">Abonnements</p>
+  <h2>Fonctionnement des abonnements</h2>
+  <p>Les abonnements sont établis sur une base mensuelle et donnent accès à un nombre défini de réalisations par mois, selon la formule choisie.</p>
+  <h3>Utilisation du quota mensuel</h3>
+  <ul class="carres"><li>Le quota de réalisations est renouvelé automatiquement à chaque nouvelle période de facturation.</li><li>Les réalisations non utilisées au cours d’un mois ne sont ni remboursables, ni reportables sur le mois suivant.</li><li>Le nombre de réalisations incluses constitue une capacité mensuelle réservée à l’agence, indépendamment du volume de biens effectivement transmis.</li></ul>
+  <h3>Dépassement du forfait</h3>
+  <p>Toute réalisation supplémentaire, au-delà du quota prévu dans l’abonnement, fera l’objet d’une facturation complémentaire selon les tarifs hors forfait en vigueur, après validation par l’agence.</p>
+  <h3>Engagement de réalisation</h3>
+  <p>Les biens transmis dans le cadre de l’abonnement sont pris en charge dans les délais convenus. En cas d’impossibilité imputable au prestataire de finaliser une réalisation pendant la période concernée, celle-ci fera l’objet d’un report prioritaire sur la période suivante.</p>
+  <h3>Facturation</h3>
+  <p>Les abonnements sont facturés mensuellement et payables en début de période, afin de garantir la disponibilité du service et la capacité de production réservée à l’agence.</p>
+</section>`;
+
 const pageFormules = `${entete('Formules et tarifs', 'Choisissez selon votre volume de biens', 'Forfaits ponctuels et abonnements mensuels.')}
 <section id="formules" class="bloc">
     <p class="actions haut"><button type="button" class="btn" data-quiz>Comparer les formules</button> <a class="btn contour" href="#tableau">Voir le tableau comparatif</a></p>
@@ -245,19 +240,7 @@ const pageFormules = `${entete('Formules et tarifs', 'Choisissez selon votre vol
   <p class="mentions">Aucun paiement en ligne : la facturation est faite sur facture, après confirmation des modalités avec votre agence.</p>
 </section>
 
-${tableau()}<section class="bloc">${liste('Conditions', 'conditions', CONDITIONS)}</section>${suite('/abonnements', 'Fonctionnement des abonnements')}`;
-
-const abonnements = `${entete('Abonnements', 'Fonctionnement des abonnements', 'Les abonnements sont établis sur une base mensuelle et donnent accès à un nombre défini de réalisations par mois, selon la formule choisie.')}
-<section class="bloc regles">
-  <h2>Utilisation du quota mensuel</h2>
-  <ul class="carres"><li>Le quota de réalisations est renouvelé automatiquement à chaque nouvelle période de facturation.</li><li>Les réalisations non utilisées au cours d’un mois ne sont ni remboursables, ni reportables sur le mois suivant.</li><li>Le nombre de réalisations incluses constitue une capacité mensuelle réservée à l’agence, indépendamment du volume de biens effectivement transmis.</li></ul>
-  <h2>Dépassement du forfait</h2>
-  <p>Toute réalisation supplémentaire, au-delà du quota prévu dans l’abonnement, fera l’objet d’une facturation complémentaire selon les tarifs hors forfait en vigueur, après validation par l’agence.</p>
-  <h2>Engagement de réalisation</h2>
-  <p>Les biens transmis dans le cadre de l’abonnement sont pris en charge dans les délais convenus. En cas d’impossibilité imputable au prestataire de finaliser une réalisation pendant la période concernée, celle-ci fera l’objet d’un report prioritaire sur la période suivante.</p>
-  <h2>Facturation</h2>
-  <p>Les abonnements sont facturés mensuellement et payables en début de période, afin de garantir la disponibilité du service et la capacité de production réservée à l’agence.</p>
-</section>${suite('/collaboration', 'Débutons notre collaboration')}`;
+${tableau()}${abonnements}<section class="bloc">${liste('Conditions', 'conditions', CONDITIONS)}</section>${suite('/collaboration', 'Débutons notre collaboration')}`;
 
 const collaboration = `${entete('Contact et souscription', 'Débutons notre collaboration', 'Choisissez une formule et transmettez-moi votre demande, sans paiement en ligne.')}
 <section id="demande" class="bloc demande">
@@ -351,10 +334,8 @@ export const PAGES = [
   ['qui-suis-je', `Qui suis-je ? | ${C.nom}`, 'Conseillère en immobilier et décoratrice d’intérieur à Clermont-Ferrand.', qui],
   ['professionnelle-ou-ia', `Professionnelle ou IA ? | ${C.nom}`, 'La valeur d’une prestation accompagnée pour valoriser un bien immobilier.', ia],
   ['processus', `Processus de collaboration | ${C.nom}`, 'Les étapes d’une prestation de valorisation immobilière, de la transmission à la livraison.', processus],
-  ['biens', `Pour quel type de bien ? | ${C.nom}`, 'Appartements, maisons, biens vides ou à rénover : les biens concernés.', biens],
   ['realisations', `Réalisations avant / après | ${C.nom}`, 'Projections 3D et comparatifs avant / après.', realisations],
   ['formules', `Formules et tarifs pour agences | ${C.nom}`, 'Forfaits ponctuels et abonnements mensuels, tableau comparatif et recommandation.', pageFormules],
-  ['abonnements', `Fonctionnement des abonnements | ${C.nom}`, 'Quota mensuel, dépassement du forfait, engagement de réalisation et facturation.', abonnements],
   ['collaboration', `Débutons notre collaboration | ${C.nom}`, 'Contact et souscription pour les agences immobilières, sans paiement en ligne.', collaboration],
 ];
 for (const p of PAGES) page(...p);
