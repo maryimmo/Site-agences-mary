@@ -246,4 +246,4 @@ nav a{white-space:nowrap}
 @media(min-width:1101px) and (max-width:1360px){.entete{padding-left:1rem;padding-right:1rem}nav{gap:.75rem;font-size:.84rem}nav a.btn{padding:.6rem .9rem}.entete>a:first-child small{letter-spacing:.04em;font-size:.6rem}}
 #sur-mesure,.grille+.mentions,.grille+.bloc-quiz{margin-top:2rem}
 .atouts{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}.atouts>div{border-top:3px solid currentColor;padding-top:1rem}.atouts h3{font-size:1.45rem;line-height:1.3;margin:0 0 .6rem}@media(max-width:700px){.atouts{grid-template-columns:1fr}}
-.regles h3{margin-top:1.8rem}#biens>p{margin-bottom:1.5rem}
+.regles h3{margin-top:1.8rem}.bloc.regles{max-width:none}.regles .encadre{max-width:56rem;margin:0 auto;background:var(--pale);border:3px solid var(--fonce);border-radius:14px;padding:clamp(1.2rem,4vw,2.4rem)}#realisations>h2+.chapo{margin-bottom:1.5rem}

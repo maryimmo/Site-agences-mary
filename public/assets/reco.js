@@ -10,7 +10,7 @@
     const n = Number(volume), pack = type === 'complet' ? 'complet' : 'starter';
     const unite = type === 'mixte' ? (O.starter.prix + O.complet.prix) / 2 : O[pack].prix;
     const variante = type === 'mixte' ? ' Pour un bien entier à rénover, le Pack Complet est plus adapté.' : '';
-    const quota = k => type === 'starter' ? '' : ` Il inclut jusqu’à ${k} prestations Complet par mois ; au-delà, 90 € HT par bien.`;
+    const quota = k => type === 'starter' ? '' : ` Il inclut jusqu’à ${k} prestations Complet par mois.`;
     if (n === 1) return { id: pack, raison: `Pour un besoin ponctuel, un forfait à la mission suffit, sans abonnement.${variante}` };
     if (n === 2) {
       if (mode === 'service' && type === 'complet') return { id: 'essentiel', raison: `2 Pack Complet à l’unité coûtent ${euros(2 * O.complet.prix)} HT. L’Essentiel, à ${euros(O.essentiel.prix)} HT par mois, ajoute la livraison sous 5 jours ouvrés et jusqu’à 4 biens.` };
@@ -21,7 +21,7 @@
       return { id: 'essentiel', raison: `L’Essentiel couvre 4 biens par mois, au choix en Starter ou Complet, avec livraison prioritaire.${quota(2)}${note}` };
     }
     if (n === 6) return { id: 'essentiel', raison: `L’Essentiel couvre 4 biens ; les suivants peuvent être envisagés à l’unité (à confirmer ensemble). Jusqu’à 7 biens, cela reste moins cher que le Premium.${quota(2)}` };
-    if (n === 9) return { id: 'premium', raison: `Le Premium couvre jusqu’à 10 biens par mois, avec livraison prioritaire et 15 % de remise sur les options.${quota(5)}` };
+    if (n === 9) return { id: 'premium', raison: `Le Premium couvre 10 biens par mois, avec livraison prioritaire et 20 % de remise sur les options.${quota(5)}` };
     return { id: 'surmesure', raison: 'Au-delà de 10 biens par mois, je vous propose un abonnement adapté à votre volume, plus avantageux que de fonctionner à la mission.' };
   }
   g.Reco = { QUESTIONS, recommander };

@@ -40,7 +40,7 @@ function calcul() {
   <tr><th scope="row">4 Starter Pack à l’unité</th><td>${eur(4 * O.starter[k])}</td></tr>
   <tr><th scope="row">2 Starter et 2 Complet à l’unité</th><td>${eur(2 * O.starter[k] + 2 * O.complet[k])}</td></tr>
   <tr class="total"><th scope="row">Abonnement Essentiel</th><td>${eur(O.essentiel[k])}</td></tr>
-  </tbody></table><p>Montants HT${promo ? ', au tarif découverte' : ''}. L’abonnement ajoute la livraison prioritaire et 15 % de remise sur les options.</p></div>`;
+  </tbody></table><p>Montants HT${promo ? ', au tarif découverte' : ''}. L’abonnement ajoute la livraison prioritaire et 20 % de remise sur les options.</p></div>`;
 }
 const liste = (titre, id, lignes) => `<div class="calcul reglement" id="${id}"><h3>${titre}</h3><table><tbody>${lignes.map(([a, b]) => `<tr><th scope="row">${h(a)}</th><td>${h(b)}</td></tr>`).join('')}</tbody></table></div>`;
 const deplacement = `<div class="calcul transparence" id="deplacement"><h3>Des tarifs transparents, sans surprise</h3><p>Les tarifs indiqués comprennent une réalisation à distance, sur la base des photos et d’un plan coté transmis par l’agence.</p><p>Vous ne disposez pas de plan ou souhaitez que je réalise moi-même les relevés sur place ? Une intervention avec déplacement est possible :</p><ul class="carres"><li><strong>+30 € HT</strong> sur Clermont-Ferrand.</li><li><strong>Sur devis</strong> en dehors de Clermont-Ferrand, selon la distance, communiqué avant confirmation de l’intervention.</li></ul><p>Le forfait comprend la visite du bien, la prise de photos et les relevés de dimensions nécessaires à la réalisation du projet.</p></div>`;
@@ -128,7 +128,7 @@ const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre
   ['Transmission du bien', 'À distance : vous me transmettez photos, plan coté et informations utiles. Sur place : je réalise les photos et les relevés, en supplément.'],
   ['Stratégie de valorisation', 'Je propose un aménagement et une décoration optimisés pour chaque espace.'],
   ['Mise en scène digitale', 'Je produis des images réalistes HD.'],
-  ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 4 jours ouvrés (Starter), sous 7 jours ouvrés (Complet), sous 5 jours ouvrés avec un abonnement.'],
+  ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 7 jours ouvrés (Starter et Complet), sous 5 jours ouvrés avec un abonnement.'],
 ].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
 <div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé, pour l’aider à confirmer son projet. La contre-visite est offerte.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul></div>${deplacement}</section>${suite('/realisations', 'Voir les réalisations')}`;
 
@@ -139,11 +139,13 @@ const TYPES = [
   ['chambre-apres', 'Mauvaise distribution', 'Repenser les espaces et les circulations.'],
   ['salon-ocre', 'Logement difficile à valoriser', 'Renouveler sa présentation.'],
 ];
-const biens = `<section class="bloc" id="biens"><h2>Pour quels biens ?</h2><p>Pour la vente comme pour la location.</p><div class="grille trois">${TYPES.map(([, t, d]) => `<article class="argument"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+const biens = `<section class="bloc" id="biens"><div class="grille trois">${TYPES.map(([, t, d]) => `<article class="argument"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
 <div class="bloc-quiz"><h2>Un doute sur le potentiel d’un bien ?</h2><p>Envoyez-moi quelques photos et nous verrons ensemble ce qu’il est possible de faire.</p><a class="btn clair" href="mailto:${h(C.email)}?subject=${encodeURIComponent('Photos d’un bien à étudier')}">Envoyer mes photos par e-mail</a></div></section>`;
 
-const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et projections.')}
+const realisations = `${entete('Réalisations', 'Pour quels biens ?', 'Pour la vente comme pour la location.')}
+${biens}
 <section id="realisations" class="bloc">
+  <h2>Avant / après</h2><p class="chapo">Projets et projections.</p>
   
   <p>Touchez une image pour l’agrandir.</p>
   <article class="projet">
@@ -172,7 +174,7 @@ const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et pr
   <figure><img alt=""><figcaption></figcaption></figure>
   <div><button type="button" data-a="prec">← Précédent</button><button type="button" data-a="suiv">Suivant →</button></div>
 </dialog>
-${biens}${suite('/formules', 'Voir les formules')}`;
+${suite('/formules', 'Voir les formules')}`;
 
 const non = '<span class="non" aria-label="Non inclus">—</span>', oui = t => `<span class="oui" aria-label="Inclus">✓</span>${t ? `<small>${t}</small>` : ''}`;
 function tableau() {
@@ -187,22 +189,20 @@ function tableau() {
   <thead><tr><td></td>${ids.map(id => `<th scope="col"${cls(id)}>${id === une && C.badge ? '<span class="reco" aria-label="' + h(C.badge) + '">★</span>' : ''}${h(O[id].nom.replace(/^Abonnement | Pack$|^Pack /g, ''))}</th>`).join('')}</tr></thead>
   <tbody>${ligne(promo ? 'Tarif découverte' : 'Tarif', ids.map(prix))}
   ${groupe('Contenu des prestations')}
-  ${ligne('Nombre de biens', ['1', '1', '4 par mois', '10 max. par mois'])}
-  ${ligne('Pièces à valoriser', ['Studio ou 2 max.', '3 et plus', 'Selon le pack', 'Selon le pack'])}
-  ${ligne('Plan 3D meublé', [oui(), oui(), oui('par bien'), oui('par bien')])}
-  ${ligne('Images de présentation haute définition', ['3', '5', '5 par bien', '5 par bien'])}
+  ${ligne('Nombre de biens', ['1', '1', '4 par mois', '10 par mois'])}
+  ${ligne('Pièces à valoriser', ['Studio ou 2 max.', '3 et plus', 'Au choix', 'Au choix'])}
+  ${ligne('Plan 3D meublé', [oui(), oui(), oui(), oui()])}
+  ${ligne('Images de présentation haute définition', ['3', '5', '3 ou 5 selon le type de bien', '3 ou 5 selon le type de bien'])}
   ${ligne('Aménagement optimisé', [oui(), oui(), oui(), oui()])}
   ${ligne('Comparaison avant / après', ['Offerte sur demande', 'Offerte sur demande', 'Offerte sur demande', 'Offerte sur demande'])}
   ${groupe('Délais et livraison')}
-  ${ligne('Livraison (jours ouvrés)', ['4 jours', '7 jours', '5 jours', '5 jours'])}
+  ${ligne('Livraison (jours ouvrés)', ['7 jours', '7 jours', '5 jours', '5 jours'])}
   ${large('Mode de réalisation', 'À distance : sans supplément<br>Sur place à Clermont-Ferrand : +30 € HT<br>Ailleurs : sur devis')}
   ${groupe('Avantages des abonnements')}
-  ${ligne('Choix libre du type de prestation pour chaque bien', [non, non, oui(), oui()])}
   ${ligne('Pack Complet inclus', [non, non, '2 par mois', '5 par mois'])}
-  ${ligne('Livraison prioritaire', [non, non, oui(), oui()])}
-  ${ligne('15 % de remise sur les options', [non, non, oui(), oui()])}
+  ${ligne('20 % de remise sur les options', [non, non, oui(), oui()])}
   ${ligne('Engagement initial', [non, non, '3 mois', '3 mois'])}
-  ${groupe('Options, en supplément (HT)')}
+  ${groupe('Options, en supplément (HT) : prix fixes, non concernés par l’offre découverte')}
   ${OPTIONS.map(([t, p]) => large(t, p)).join('')}
   </tbody>
   <tfoot><tr><td></td>${ids.map(id => `<td${cls(id)}><a class="btn ${id === une ? 'clair' : 'contour'}" href="/collaboration?formule=${id}#formulaire" aria-label="Choisir ${h(O[id].nom)}">Choisir</a></td>`).join('')}</tr></tfoot>
@@ -211,7 +211,7 @@ function tableau() {
   <p class="actions centre"><button type="button" class="btn" data-quiz>Je ne sais pas quelle formule choisir</button></p></section>`;
 }
 
-const abonnements = `<section class="bloc regles" id="abonnements">
+const abonnements = `<section class="bloc regles" id="abonnements"><div class="encadre">
   <p class="surtitre">Abonnements</p>
   <h2>Fonctionnement des abonnements</h2>
   <p>Les abonnements sont établis sur une base mensuelle et donnent accès à un nombre défini de réalisations par mois, selon la formule choisie.</p>
@@ -223,16 +223,17 @@ const abonnements = `<section class="bloc regles" id="abonnements">
   <p>Les biens transmis dans le cadre de l’abonnement sont pris en charge dans les délais convenus. En cas d’impossibilité imputable au prestataire de finaliser une réalisation pendant la période concernée, celle-ci fera l’objet d’un report prioritaire sur la période suivante.</p>
   <h3>Facturation</h3>
   <p>Les abonnements sont facturés mensuellement et payables en début de période, afin de garantir la disponibilité du service et la capacité de production réservée à l’agence.</p>
-</section>`;
+</div></section>`;
 
 const pageFormules = `${entete('Formules et tarifs', 'Choisissez selon votre volume de biens', 'Forfaits ponctuels et abonnements mensuels.')}
 <section id="formules" class="bloc">
-    <p class="actions haut"><button type="button" class="btn" data-quiz>Comparer les formules</button> <a class="btn contour" href="#tableau">Voir le tableau comparatif</a></p>
+    <p class="actions haut"><button type="button" class="btn" data-quiz>Comparer les formules</button> <a class="btn contour" href="#tableau">Voir le tableau comparatif</a> <a class="btn contour" href="#abonnements">Fonctionnement des abonnements</a></p>
   ${promo?'<p class="bandeau"><strong>Tarif découverte.</strong> Les tarifs habituels sont indiqués sur chaque formule.</p>':''}
   <h3 class="famille">Prestations ponctuelles <span>pour valoriser des biens occasionnellement</span></h3>
   <div class="grille deux-cartes">${carte('starter')+carte('complet')}</div>
   <h3 class="famille">Abonnements mensuels <span>pour intégrer la valorisation 3D à votre activité</span></h3>
   <div class="grille deux-cartes">${carte('essentiel')+carte('premium')}</div>
+  <p class="mentions">Pack Complet au-delà du quota inclus : 90 € HT par bien.</p>
   <p class="mentions">Les prix moyens par bien sont calculés lorsque toutes les places mensuelles sont utilisées.</p>
   ${calcul()}
   ${deplacement}
