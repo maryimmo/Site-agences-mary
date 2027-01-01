@@ -240,3 +240,8 @@ form label.puce{display:block;position:relative;flex:1 1 180px;cursor:pointer}
  .comparatif .btn{padding:.5rem .1rem;font-size:.72rem;width:100%}
 }
 .service ul{max-width:46rem}.service .actions{margin-top:1.4rem}.calcul .carres{margin:.8rem 0}
+.conclusion{text-align:center}.conclusion p{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.35;max-width:40rem;margin:0 auto;font-weight:700}
+.regles{max-width:52rem}.regles h2{font-size:1.5rem;margin-top:2rem}.regles h2:first-child{margin-top:0}
+nav a{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1360px){.entete{padding-left:1rem;padding-right:1rem}nav{gap:.75rem;font-size:.84rem}nav a.btn{padding:.6rem .9rem}.entete>a:first-child small{letter-spacing:.04em;font-size:.6rem}}
+#sur-mesure,.grille+.mentions,.grille+.bloc-quiz{margin-top:2rem}

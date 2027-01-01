@@ -1,7 +1,7 @@
 // Fonction serveur : reçoit le formulaire. Les clés restent dans les variables d'environnement Vercel.
 import crypto from 'node:crypto';
 import C from '../config.mjs';
-import O, { MODES } from '../lib/offres.mjs';
+import O from '../lib/offres.mjs';
 
 const memoire = new Map(); // limite de débit de secours (propre à chaque instance)
 // Mêmes noms de variables que sur le site leads immo. FORM_SECRET est facultatif : à défaut, il est dérivé de la clé Resend.
@@ -63,8 +63,6 @@ export default async function handler(req, res) {
   if (d.agence.length < 2 || lien.test(d.agence)) err.agence = 'Indiquez le nom de votre agence.';
   if (!/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]{2,}$/.test(d.email)) err.email = 'Indiquez une adresse e-mail valide.';
   if (!/^\+?[\d .()-]{9,20}$/.test(d.telephone) || d.telephone.replace(/\D/g, '').length < 9) err.telephone = 'Indiquez un numéro de téléphone valide.';
-  const lieu = v('lieu', 20);
-  if (!Object.hasOwn(MODES, lieu)) err.lieu = 'Précisez le mode de réalisation.';
   if (!offre && !['conseil', 'surmesure'].includes(formule)) err.formule = 'Choisissez une formule.';
   if (demarrage) {
     const date = new Date(demarrage + 'T00:00:00Z');
@@ -97,11 +95,11 @@ export default async function handler(req, res) {
   const dateFr = fr(demarrage);
   const rdv = `${modeContact}${dateRdv ? ', le ' + fr(dateRdv) : ''}${creneau ? ' (' + creneau.toLowerCase() + ')' : ''}`;
   const notif = await email(process.env.NOTIFY_EMAIL || process.env.MAIL_TO || C.email, `Demande — ${d.agence} — ${nomFormule}`,
-    `Nouvelle demande depuis le site\n\nNom : ${d.nom}\nAgence : ${d.agence}\nE-mail : ${d.email}\nTéléphone : ${d.telephone}\nFormule : ${nomFormule}\n${dateFr ? `Démarrage souhaité : ${dateFr}\n` : ''}Réalisation : ${MODES[lieu]}\nRendez-vous souhaité : ${rdv}\nPolitique de confidentialité : acceptée\n\nBesoins :\n${d.message || '(aucun)'}\n\nRépondez à cet e-mail pour écrire directement au contact.\n`, d.email);
+    `Nouvelle demande depuis le site\n\nNom : ${d.nom}\nAgence : ${d.agence}\nE-mail : ${d.email}\nTéléphone : ${d.telephone}\nFormule : ${nomFormule}\n${dateFr ? `Démarrage souhaité : ${dateFr}\n` : ''}Rendez-vous souhaité : ${rdv}\nPolitique de confidentialité : acceptée\n\nBesoins :\n${d.message || '(aucun)'}\n\nRépondez à cet e-mail pour écrire directement au contact.\n`, d.email);
 
   try {
     const r = await supabase('demandes', { method: 'POST', headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ ...d, formule: nomFormule, demarrage: demarrage || null, mode_realisation: MODES[lieu], mode_contact: modeContact, date_souhaitee: dateRdv || null, creneau: creneau || null, ip_hash: ip, notification_envoyee: notif }) });
+      body: JSON.stringify({ ...d, formule: nomFormule, demarrage: demarrage || null, mode_contact: modeContact, date_souhaitee: dateRdv || null, creneau: creneau || null, ip_hash: ip, notification_envoyee: notif }) });
     if (r && !r.ok) console.error('Supabase', r.status, await r.text());
   } catch (e) { console.error('Supabase', e.message); }
 

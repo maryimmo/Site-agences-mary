@@ -3,7 +3,7 @@ export default {
   urlSite: '',               // ex. 'https://www.mon-domaine.fr' (sans / final)
   nom: 'Mary Socquard',
   telephone: '06 79 07 55 88',
-  email: 'socmarypro@aol.com', // adresse affichée sur le site
+  email: 'm.socquard@coteparticuliers.com', // adresse affichée sur le site
 
   miseEnAvant: 'essentiel',  // 'starter', 'complet', 'essentiel', 'premium' ou ''
   badge: 'Recommandé',

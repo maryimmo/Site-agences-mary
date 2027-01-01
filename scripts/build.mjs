@@ -54,6 +54,7 @@ const RUBRIQUES = [
   ['biens', 'Pour quels biens ?', 'Pour quels biens ?', 'Les biens concernés', icone('<path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/>')],
   ['realisations', 'Réalisations', 'Réalisations', 'Avant / après et projections', icone('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M3 17l4-4 6 6"/><circle cx="12" cy="11" r="1"/>')],
   ['formules', 'Tarifs', 'Formules et tarifs', 'Les offres disponibles', icone('<path d="M3 4v7l10 10 8-8L11 3H4z"/><circle cx="7.5" cy="7.5" r="1"/>')],
+  ['abonnements', 'Abonnements', 'Fonctionnement des abonnements', 'Quota, facturation, engagement', icone('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
 ];
 const entete = (sur, titre, chapo) => `<div class="titre-page"><p class="surtitre">${sur}</p><h1>${titre}</h1>${chapo ? `<p class="chapo">${chapo}</p>` : ''}</div>`;
 const suite = (href, texte) => `<section class="bloc suite-page"><a class="btn" href="${href}">${texte} →</a> <a class="btn contour" href="/">Retour à l’accueil</a></section>`;
@@ -110,7 +111,8 @@ const qui = `${entete('À propos', C.nom, 'Conseillère en immobilier et décora
   'Proposer un accompagnement personnalisé adapté aux particularités de chaque bien.',
   'Aller plus loin que le simple visuel avec des conseils, des références et des alternatives adaptées au budget.',
 ].map((t, i) => `<div class="argument"><b>${i + 1}.</b><p>${t}</p></div>`).join('')}</div>
-<p class="grand">Au plaisir de collaborer avec vous et de donner une nouvelle dimension à vos mandats !</p></section>${suite('/realisations', 'Voir les réalisations')}`;
+</section>
+<section class="bloc fonce conclusion"><p>Au plaisir de collaborer avec vous et de donner une nouvelle dimension à vos mandats !</p></section>${suite('/professionnelle-ou-ia', 'Découvrir mon expertise')}`;
 
 const ia = `${entete('Mon expertise', 'Pourquoi faire appel à une professionnelle plutôt qu’à une simple génération IA ?', 'L’intelligence artificielle produit rapidement des images. Je vous propose une véritable réflexion sur l’aménagement et la valorisation du bien.')}
 <section class="bloc">
@@ -124,7 +126,7 @@ const ia = `${entete('Mon expertise', 'Pourquoi faire appel à une professionnel
     ['La personnalisation', 'Des conseils et des ajustements selon votre cahier des charges.'],
   ].map(([t, d], i) => `<div class="argument"><b>${i + 1}.</b><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </section>
-<section class="bloc fonce"><p class="grand">Seul, en quelques minutes, vous obtenez une image. Ensemble, on s’occupe de ce qu’il y a après.</p></section>${suite('/realisations', 'Voir les réalisations')}`;
+<section class="bloc fonce"><p class="grand">Seul, en quelques minutes, vous obtenez une image. Ensemble, on s’occupe de ce qu’il y a après.</p></section>${suite('/processus', 'Comment ça marche ?')}`;
 
 const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre agence', 'Vous transmettez les photos, le plan coté et les informations nécessaires. Je prends ensuite en charge la conception et la réalisation de vos projections 3D.')}
 <section class="bloc"><ol class="frise">${[
@@ -133,9 +135,8 @@ const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre
   ['Stratégie de valorisation', 'Je propose un aménagement et une décoration optimisés pour chaque espace.'],
   ['Mise en scène digitale', 'Je produis des images réalistes HD.'],
   ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 4 jours ouvrés (Starter), sous 7 jours ouvrés (Complet), sous 5 jours ouvrés avec un abonnement.'],
-  ['La suite', 'Avec un abonnement, de nouveaux biens chaque mois.'],
 ].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul><p><strong>Je prends le relais</strong> : votre agence n’a pas ce suivi à gérer.</p></div>${deplacement}</section>${suite('/formules', 'Voir les formules')}`;
+<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul><p><strong>Je prends le relais</strong> : votre agence n’a pas ce suivi à gérer.</p></div>${deplacement}</section>${suite('/biens', 'Pour quels biens ?')}`;
 
 const TYPES = [
   ['chambre-avant', 'Appartement ou maison vide', 'Donner des repères de volume et d’usage.'],
@@ -145,11 +146,10 @@ const TYPES = [
   ['salon-ocre', 'Logement difficile à valoriser', 'Renouveler sa présentation.'],
 ];
 const biens = `${entete('Pour quels biens ?', 'Des biens à révéler', 'Pour la vente comme pour la location.')}
-<section class="bloc"><div class="types">${TYPES.map(([i, t, d]) => `<article>${image(i, 'Visuel d’illustration : ' + t.toLowerCase())}<h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
-<p class="mentions">Visuels d’illustration issus de mes photos et projections.</p>
+<section class="bloc"><div class="grille trois">${TYPES.map(([, t, d]) => `<article class="argument"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
 <div class="bloc-quiz"><h2>Un doute sur le potentiel d’un bien ?</h2><p>Envoyez-moi quelques photos et nous verrons ensemble ce qu’il est possible de faire.</p><a class="btn clair" href="mailto:${h(C.email)}?subject=${encodeURIComponent('Photos d’un bien à étudier')}">Envoyer mes photos par e-mail</a></div></section>
 
-${suite('/formules', 'Voir les formules')}`;
+${suite('/realisations', 'Voir les réalisations')}`;
 
 const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et projections.')}
 <section id="realisations" class="bloc">
@@ -158,24 +158,24 @@ const realisations = `${entete('Réalisations', 'Avant / après', 'Projets et pr
   <article class="projet">
     <h3>Maison familiale de 78 m² : de « à vendre » à une offre acceptée</h3>
     <ol class="recit">
-      <li><b>Le problème initial</b> Tout était à reprendre à zéro.</li>
-      <li><b>La projection proposée</b> Une première projection publiée en vidéo, qui a donné envie à un acquéreur de visiter. Puis, comme il hésitait encore, une nouvelle projection selon son cahier des charges.</li>
-      <li><b>Les choix d’aménagement</b> Une cuisine blanche ouverte avec îlot, du parquet et les poutres apparentes mises en valeur.</li>
-      <li><b>Le bénéfice</b> Il a fait une offre, qui a été acceptée, et a reçu un dossier déco complet et personnalisé.</li>
+      <li><b>Le problème initial</b> Gros besoin de rénovation.</li>
+      <li><b>La projection proposée</b> En accord avec le client : un îlot central et une pièce ouverte.</li>
+      <li><b>Les choix d’aménagement</b> Une cuisine blanche ouverte avec îlot, du parquet, des espaces valorisés et délimités.</li>
+      <li><b>Le bénéfice</b> Suite à cette projection, le client qui hésitait s’est positionné et a fait une offre, qui a été acceptée. Il a ensuite reçu un dossier déco complet et personnalisé.</li>
     </ol>
     <div class="paire">${zoom('cuisine-avant','Cuisine d’origine en bois avec carrelage mural','Cuisine — avant','Avant')+zoom('cuisine-apres','Projection : cuisine blanche ouverte avec îlot et parquet','Cuisine — projection','Après')}</div>
-    <div class="paire">${zoom('maison-78-cuisine','Projection : cuisine ouverte sous poutres apparentes','Cuisine ouverte — projection')+zoom('maison-78-sejour','Projection : séjour clair sous poutres apparentes','Séjour — projection')}</div>
   </article>
   <article class="projet">
     <h3>Création d’une chambre avec espace dressing</h3>
     <ol class="recit">
-      <li><b>Le problème initial</b> Une pièce vide au sol usé, sans usage identifiable.</li>
+      <li><b>Le problème initial</b> Pièce vide, froide, pas en très bon état.</li>
       <li><b>La projection proposée</b> Une chambre avec espace dressing.</li>
-      <li><b>Les choix d’aménagement</b> Un claustra en bois sépare le couchage du dressing.</li>
+      <li><b>Les choix d’aménagement</b> Un claustra en bois sépare le couchage du dressing, des couleurs chaudes.</li>
       <li><b>Le bénéfice</b> L’acquéreur visualise tout de suite ce que la pièce peut devenir.</li>
     </ol>
     <div class="paire">${zoom('chambre-avant','Pièce vide avec sol usé et fenêtre','Chambre — avant','Avant')+zoom('chambre-apres','Projection : chambre avec claustra bois et dressing','Chambre avec dressing — projection','Après')}</div>
   </article>
+  ${[['sam','Séjour et salle à manger'],['sdb','Salle de bains'],['bureau','Chambre avec coin bureau']].map(([n, t]) => `<article class="projet"><h3>${t}</h3><div class="paire">${zoom(n+'-avant', t+' avant', t+' — avant', 'Avant')+zoom(n+'-apres', 'Projection : '+t.toLowerCase(), t+' — projection', 'Après')}</div></article>`).join('\n  ')}
   <h3>Autres projections</h3>
   <div class="galerie">
     ${zoom('cuisine-terracotta','Cuisine avec plan en marbre, suspensions noires et niches terracotta','Cuisine avec niches terracotta')}
@@ -245,7 +245,19 @@ const pageFormules = `${entete('Formules et tarifs', 'Choisissez selon votre vol
   <p class="mentions">Aucun paiement en ligne : la facturation est faite sur facture, après confirmation des modalités avec votre agence.</p>
 </section>
 
-${tableau()}<section class="bloc">${liste('Conditions', 'conditions', CONDITIONS)}</section>${suite('/collaboration', 'Débutons notre collaboration')}`;
+${tableau()}<section class="bloc">${liste('Conditions', 'conditions', CONDITIONS)}</section>${suite('/abonnements', 'Fonctionnement des abonnements')}`;
+
+const abonnements = `${entete('Abonnements', 'Fonctionnement des abonnements', 'Les abonnements sont établis sur une base mensuelle et donnent accès à un nombre défini de réalisations par mois, selon la formule choisie.')}
+<section class="bloc regles">
+  <h2>Utilisation du quota mensuel</h2>
+  <ul class="carres"><li>Le quota de réalisations est renouvelé automatiquement à chaque nouvelle période de facturation.</li><li>Les réalisations non utilisées au cours d’un mois ne sont ni remboursables, ni reportables sur le mois suivant.</li><li>Le nombre de réalisations incluses constitue une capacité mensuelle réservée à l’agence, indépendamment du volume de biens effectivement transmis.</li></ul>
+  <h2>Dépassement du forfait</h2>
+  <p>Toute réalisation supplémentaire, au-delà du quota prévu dans l’abonnement, fera l’objet d’une facturation complémentaire selon les tarifs hors forfait en vigueur, après validation par l’agence.</p>
+  <h2>Engagement de réalisation</h2>
+  <p>Les biens transmis dans le cadre de l’abonnement sont pris en charge dans les délais convenus. En cas d’impossibilité imputable au prestataire de finaliser une réalisation pendant la période concernée, celle-ci fera l’objet d’un report prioritaire sur la période suivante.</p>
+  <h2>Facturation</h2>
+  <p>Les abonnements sont facturés mensuellement et payables en début de période, afin de garantir la disponibilité du service et la capacité de production réservée à l’agence.</p>
+</section>${suite('/collaboration', 'Débutons notre collaboration')}`;
 
 const collaboration = `${entete('Contact et souscription', 'Débutons notre collaboration', 'Choisissez une formule et transmettez-moi votre demande, sans paiement en ligne.')}
 <section id="demande" class="bloc demande">
@@ -276,9 +288,6 @@ const collaboration = `${entete('Contact et souscription', 'Débutons notre coll
       <label>Numéro de téléphone *<input type="tel" name="telephone" required maxlength="20" autocomplete="tel" pattern="\\+?[0-9 .\\(\\)\\-]{9,20}"></label>
     </fieldset>
     <fieldset class="large etape" data-titre="Notre échange">
-      <p class="large legende">Réalisation du projet *</p>
-      <div class="large puces" data-champ="lieu">${Object.entries(MODES).map(([v, t]) => `<label class="puce"><input type="radio" name="lieu" value="${v}" required><span><b>${h(t)}</b></span></label>`).join('')}</div>
-      <p class="large note-rdv">Le forfait déplacement comprend la visite, les photos et les relevés. Il s’ajoute au prix de la formule.</p>
       <p class="large legende">Vous souhaitez *</p>
       <div class="large puces" data-champ="modeContact">${['Un rendez-vous téléphonique', 'Un rendez-vous en personne'].map(m => `<label class="puce"><input type="radio" name="modeContact" value="${m}" required><span><b>${m}</b></span></label>`).join('')}</div>
       <label>Date souhaitée (facultatif)<input type="date" name="dateRdv"></label>
@@ -345,6 +354,7 @@ export const PAGES = [
   ['biens', `Pour quel type de bien ? | ${C.nom}`, 'Appartements, maisons, biens vides ou à rénover : les biens concernés.', biens],
   ['realisations', `Réalisations avant / après | ${C.nom}`, 'Projections 3D et comparatifs avant / après.', realisations],
   ['formules', `Formules et tarifs pour agences | ${C.nom}`, 'Forfaits ponctuels et abonnements mensuels, tableau comparatif et recommandation.', pageFormules],
+  ['abonnements', `Fonctionnement des abonnements | ${C.nom}`, 'Quota mensuel, dépassement du forfait, engagement de réalisation et facturation.', abonnements],
   ['collaboration', `Débutons notre collaboration | ${C.nom}`, 'Contact et souscription pour les agences immobilières, sans paiement en ligne.', collaboration],
 ];
 for (const p of PAGES) page(...p);
@@ -356,7 +366,7 @@ page('mentions-legales', `Mentions légales | ${C.nom}`, 'Mentions légales du s
 <h2>Propriété intellectuelle</h2><p>Les textes et visuels de ce site ne peuvent être reproduits sans autorisation écrite. Les marques et logos visibles sur certains visuels appartiennent à leurs propriétaires.</p></div>`);
 page('confidentialite', `Politique de confidentialité | ${C.nom}`, 'Traitement des données personnelles.', `<div class="page"><h1>Politique de confidentialité</h1>
 <h2>Responsable du traitement</h2><p>${h(C.nom)}, ${legal('adresse', 'adresse professionnelle')} — ${h(C.email)}</p>
-<h2>Données collectées</h2><p>Nom et prénom, agence, e-mail, téléphone, formule souhaitée, mode de réalisation, préférences de rendez-vous, date de démarrage et informations que vous saisissez. Les champs marqués * sont nécessaires pour vous répondre.</p>
+<h2>Données collectées</h2><p>Nom et prénom, agence, e-mail, téléphone, formule souhaitée, préférences de rendez-vous, date de démarrage et informations que vous saisissez. Les champs marqués * sont nécessaires pour vous répondre.</p>
 <h2>Finalité et base légale</h2><p>Répondre à votre demande et préparer une collaboration (mesures précontractuelles, article 6.1.b du RGPD, et intérêt légitime à répondre aux professionnels). La protection contre les envois automatisés repose sur l’intérêt légitime.</p>
 <h2>Destinataires et sous-traitants</h2><p>${h(C.nom)}, et ses prestataires techniques : Vercel (hébergement), Resend (envoi des e-mails), Supabase (registre des demandes) et son fournisseur de messagerie. Certains sont établis aux États-Unis : les transferts hors de l’Union européenne sont encadrés par les garanties contractuelles de ces fournisseurs. Vos données ne sont ni vendues ni louées.</p>
 <h2>Durée de conservation</h2><p>${h(C.conservation)}. Les documents de facturation suivent les durées légales.</p>
