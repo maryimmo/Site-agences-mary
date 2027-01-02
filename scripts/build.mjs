@@ -49,7 +49,7 @@ const surMesure = `<div class="bloc-quiz" id="sur-mesure"><h2>Aucune formule ne 
 const icone = d => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const RUBRIQUES = [
   ['qui-suis-je', 'À propos', 'À propos', 'Mon approche et mon parcours', icone('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')],
-  ['professionnelle-ou-ia', 'Mon expertise', 'Mon expertise', 'Comprendre la différence', icone('<path d="M4 20l11-11 3 3L7 23zM13 11l3 3M18 2v4M16 4h4M7 3v4M5 5h4"/>')],
+  ['mon-expertise', 'Mon expertise', 'Mon expertise', 'Avant, pendant, après la vente', icone('<path d="M4 20l11-11 3 3L7 23zM13 11l3 3M18 2v4M16 4h4M7 3v4M5 5h4"/>')],
   ['processus', 'Comment ça marche ?', 'Comment ça marche ?', 'Comment ça fonctionne', icone('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v5.5a2 2 0 0 0 2 2H14"/>')],
   ['realisations', 'Réalisations', 'Réalisations', 'Avant / après, et pour quels biens', icone('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M3 17l4-4 6 6"/><circle cx="12" cy="11" r="1"/>')],
   ['formules', 'Tarifs', 'Formules et tarifs', 'Offres et fonctionnement des abonnements', icone('<path d="M3 4v7l10 10 8-8L11 3H4z"/><circle cx="7.5" cy="7.5" r="1"/>')],
@@ -58,13 +58,15 @@ const entete = (sur, titre, chapo) => `<div class="titre-page"><p class="surtitr
 const suite = (href, texte) => `<section class="bloc suite-page"><a class="btn" href="${href}">${texte} →</a> <a class="btn contour" href="/">Retour à l’accueil</a></section>`;
 const blocQuiz = `<div class="bloc-quiz"><h2>Quelle formule est faite pour vous ?</h2><p>Trois questions suffisent pour identifier la solution adaptée à votre agence.</p><button type="button" class="btn clair" data-quiz>Comparer les formules →</button></div>`;
 
+const apresCas = ['<strong>Il souhaite exactement la même projection :</strong> la liste des références est offerte.', '<strong>Il souhaite une tout autre modélisation :</strong> un accompagnement déco personnalisé, facturé, directement entre votre acquéreur et moi, en dehors de l’abonnement.'];
 const accueil = `
 <section class="hero">
   <div class="hero-texte">
-    <p class="surtitre">Pour les agences immobilières</p>
-    <h1>Valorisez vos mandats. <em>Faites la différence.</em></h1>
-    <p class="chapo">J’accompagne les agences immobilières dans la valorisation de leurs mandats grâce à des projections 3D réalistes, qui permettent aux acquéreurs de mieux se projeter et aux annonces de gagner en attractivité.</p>
-    <p class="actions"><a class="btn" href="/realisations">Découvrir les réalisations</a> <a class="btn contour" href="/formules">Découvrir les formules</a></p>
+    <p class="surtitre">Pour les agents et agences immobilières</p>
+    <h1>Votre différence ne s’arrête pas <em>à la signature du mandat.</em></h1>
+    <p class="chapo">Un accompagnement humain et une expertise complémentaire pour valoriser vos biens, renforcer vos prises de mandats exclusifs et accompagner vos clients jusqu’aux étapes décisives de la vente.</p>
+    <ul class="notions"><li>Prise de mandat exclusif</li><li>Valorisation des biens</li><li>Visites et contre-visites</li><li>Projection acquéreur</li></ul>
+    <p class="actions"><a class="btn" href="/mon-expertise">Découvrir mon accompagnement</a> <a class="btn contour" href="/realisations">Voir les réalisations</a></p>
   </div>
   <div class="hero-visuel"><figure>${image('sejour-ouvert', 'Projection d’un séjour ouvert sur cuisine, mur terracotta et canapé clair', true)}</figure><span class="forme f1" aria-hidden="true"></span><span class="forme f2" aria-hidden="true"></span></div>
 </section>
@@ -73,22 +75,52 @@ const accueil = `
   <div class="tuiles">${RUBRIQUES.map(([u, , t, d, i]) => `<a class="tuile" href="/${u}">${i}<strong>${t}</strong><span>${d}</span></a>`).join('')}</div>
 </section>
 <section class="bloc fonce service">
-  <h2>Ce que votre agence y gagne</h2>
-  <div class="atouts">
-    <div><h3>Un levier supplémentaire pour la prise de mandat exclusif</h3><p>Vous proposez à vos vendeurs de travailler main dans la main avec une décoratrice d’intérieur.</p></div>
-    <div><h3>Un accompagnement humain qui fait la différence</h3><p>Avec moi, vous ne laissez pas votre client seul face à une image. En cas de doute, je peux vous accompagner lors d’une contre-visite, pour confirmer son projet et l’aider à prendre sa décision. <strong>La contre-visite est offerte.</strong></p></div>
+  <h2>Avant, pendant, après : à vos côtés</h2>
+  <div class="piliers">
+    <div><p class="surtitre">Avant la vente</p><h3>Vous démarquer pour obtenir l’exclusivité</h3><p>Un argument supplémentaire à présenter dès le rendez-vous vendeur : travailler main dans la main avec une décoratrice d’intérieur.</p><a href="/mon-expertise#exclusivite">En savoir plus →</a></div>
+    <div><p class="surtitre">Pendant la commercialisation</p><h3>Révéler le potentiel du bien et valoriser votre mandat</h3><p>Une expertise en décoration et en valorisation digitale pour faciliter la projection et enrichir la présentation du logement.</p><a href="/mon-expertise#potentiel">En savoir plus →</a></div>
+    <div><p class="surtitre">Visites et contre-visites</p><h3>Accompagner les acquéreurs pour les aider à se projeter</h3><p>Ma présence à vos côtés, pour répondre à leurs questions d’aménagement et de décoration. <strong>Les visites et contre-visites sont offertes partout dans le Puy-de-Dôme.</strong></p><a href="/mon-expertise#visites">En savoir plus →</a></div>
   </div>
-  <p class="actions"><a class="btn clair" href="/processus#apres">Voir mon accompagnement</a></p>
 </section>
 <section class="bloc benefices">
   <h2>Et aussi</h2>
-  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Aider les acquéreurs à se projeter</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
+  <ul class="carres"><li>Valoriser les biens vides ou difficiles à vendre</li><li>Prolonger la réflexion des acquéreurs avec des conseils adaptés à leur projet</li><li>Rendre vos annonces plus attractives</li><li>Vous différencier des autres agences</li><li>Gagner du temps grâce à une prestation externalisée</li></ul>
   <p class="actions"><a class="btn" href="/formules">Découvrir les formules</a></p>
 </section>
 <section class="bloc rubriques">
   ${blocQuiz}
   <a class="tuile large-tuile" href="/collaboration"><strong>Débutons notre collaboration</strong><span>Un projet, une question ou une envie de partenariat ?</span><em>Me contacter / Souscrire →</em></a>
 </section>`;
+
+const carres = l => `<ul class="carres">${l.map(t => `<li>${t}</li>`).join('')}</ul>`;
+const visuel = (n, alt, legende) => `<figure class="visuel">${image(n, alt)}<figcaption>${legende}</figcaption></figure>`;
+const etape = (id, fond, quand, titre, texte, cote) => `<section class="bloc${fond}" id="${id}"><div class="etape"><div><p class="surtitre">${quand}</p><h2>${titre}</h2>${texte}</div><div>${cote}</div></div></section>`;
+const expertise = `${entete('Mon expertise', 'Bien plus qu’une valorisation immobilière : un véritable accompagnement humain au service de vos mandats.', '')}
+<section class="bloc intro-expertise">
+  <p class="chapo">Dans un marché immobilier où les vendeurs et les acquéreurs sont de plus en plus exigeants, se différencier ne repose plus uniquement sur la qualité des photos ou la diffusion d’une annonce.</p>
+  <p class="chapo"><strong>C’est aussi la qualité de l’accompagnement qui fait la différence.</strong></p>
+  <p class="chapo">Mon objectif : apporter aux professionnels de l’immobilier une expertise complémentaire, humaine et personnalisée, pour renforcer leur discours commercial, valoriser leurs mandats et accompagner leurs clients à chaque étape importante de leur projet.</p>
+  <ol class="parcours">${[['exclusivite', 'Avant', 'Décrocher l’exclusivité'], ['potentiel', 'Pendant', 'Révéler le potentiel'], ['visites', 'Visites', 'Accompagner sur place'], ['apres', 'Après', 'Prolonger la réflexion']].map(([a, q, t]) => `<li><a href="#${a}"><b>${q}</b>${t}</a></li>`).join('')}</ol>
+</section>
+${etape('exclusivite', ' fonce', '1. Décrocher l’exclusivité', 'Faites de votre accompagnement un véritable argument pour décrocher l’exclusivité.',
+  '<p>L’exclusivité se gagne en démontrant sa valeur.</p><p>Je vous aide à enrichir votre présentation commerciale grâce à des propositions concrètes de valorisation du bien, des projections d’aménagement et un accompagnement complémentaire que vous pouvez présenter dès votre rendez-vous vendeur.</p><p>Vous ne proposez plus seulement de commercialiser un bien : vous proposez une véritable stratégie pour révéler son potentiel et accompagner sa vente.</p>',
+  '<div class="encart"><h3>Lors de votre rendez-vous vendeur</h3>' + carres(['Un discours commercial enrichi', 'Des possibilités concrètes de valorisation à présenter', 'Une vision plus claire pour le vendeur de ce qui peut être réalisé', 'Un service supplémentaire qui vous différencie']) + '</div>')}
+${etape('potentiel', '', '2. Révéler le potentiel du bien', 'Chaque bien a un potentiel qui mérite d’être révélé.',
+  '<p>Grâce à mon expertise en décoration d’intérieur et en valorisation digitale, j’analyse les espaces, imagine des aménagements cohérents et réalise des projections adaptées à la réalité du logement et à sa cible d’acquéreurs.</p><p><strong>L’objectif :</strong> faciliter la projection, rendre le potentiel plus concret et donner envie de découvrir le bien.</p>',
+  '<div class="duo">' + visuel('sam-avant', 'Séjour et salle à manger avant projection', 'Avant') + visuel('sam-apres', 'Projection d’aménagement du séjour et de la salle à manger', 'Projection') + '</div>')}
+${etape('visites', ' fonce', '3. Visites et contre-visites', 'Une présence professionnelle pour aider vos acquéreurs à se projeter.',
+  '<p>Parce qu’une vente ne se joue pas uniquement au moment de la publication de l’annonce, je propose un accompagnement humain complémentaire lors des visites et contre-visites.</p><p>Présente aux côtés de l’agent immobilier et des acquéreurs, j’apporte mon regard professionnel sur les possibilités d’aménagement, de décoration et d’optimisation des espaces.</p><p>Je les aide à visualiser différentes possibilités, à répondre à leurs interrogations et à dépasser certains freins liés à leur projection dans le logement.</p><p><strong>Les visites et contre-visites sont offertes partout dans le Puy-de-Dôme.</strong></p>',
+  '<div class="encart"><h3>Sur place, je peux</h3>' + carres(['Expliquer comment réorganiser ou optimiser les espaces', 'Proposer des idées d’aménagement adaptées au logement', 'Montrer des possibilités de décoration et de transformation', 'Répondre sur les couleurs, les matériaux, le mobilier et l’agencement', 'Apporter un regard rassurant, complémentaire au vôtre']) + '</div>')}
+${etape('apres', '', '4. Prolonger l’accompagnement', 'Transformer une projection en un véritable projet de vie.',
+  '<p>Un acquéreur peut avoir un véritable coup de cœur pour un bien sans parvenir à imaginer comment y vivre.</p><p>Je peux prolonger l’accompagnement avec des conseils personnalisés, des propositions d’aménagement, des références de mobilier et de matériaux ainsi que des alternatives adaptées à son budget.</p><p>L’idée est de transformer les possibilités d’un bien en un projet concret et compréhensible.</p>',
+  '<div class="encart"><h3>Après la visite, deux situations</h3>' + carres(apresCas) + '</div>' + visuel('studio-claustra', 'Projection d’un studio avec coin salon et coin nuit séparés', 'Projection d’aménagement'))}
+<section class="bloc fonce conclusion-expertise">
+  <h2>Une collaboration qui valorise aussi votre métier.</h2>
+  <p>Mon rôle n’est pas de remplacer l’agent immobilier, mais de renforcer son accompagnement.</p>
+  <p>Vous conservez la relation commerciale et la maîtrise de votre transaction. J’interviens en complément, avec mes compétences et mon regard professionnel, pour apporter une dimension supplémentaire à votre service.</p>
+  <p class="grand">Votre expertise immobilière, associée à mon expertise en valorisation et en accompagnement : une véritable différence pour vos vendeurs comme pour vos acquéreurs.</p>
+  <p class="actions"><a class="btn clair" href="/collaboration#formulaire">Échangeons sur votre agence</a> <a class="btn contour-clair" href="/professionnelle-ou-ia">Professionnelle ou IA ?</a></p>
+</section>${suite('/processus', 'Comment ça marche ?')}`;
 
 const qui = `${entete('À propos', C.nom, 'Conseillère en immobilier et décoratrice d’intérieur à Clermont-Ferrand.')}
 <section class="bloc apropos">
@@ -106,18 +138,22 @@ const qui = `${entete('À propos', C.nom, 'Conseillère en immobilier et décora
   'Aller plus loin que le simple visuel avec des conseils, des références et des alternatives adaptées au budget.',
 ].map((t, i) => `<div class="argument"><b>${i + 1}.</b><p>${t}</p></div>`).join('')}</div>
 </section>
-<section class="bloc fonce conclusion"><p>Au plaisir de collaborer avec vous et de donner une nouvelle dimension à vos mandats !</p></section>${suite('/professionnelle-ou-ia', 'Découvrir mon expertise')}`;
+<section class="bloc"><h2>Ma manière de travailler</h2><p class="chapo">Derrière chaque projet, une expertise, un regard professionnel et surtout un accompagnement humain.</p>${carres(['L’écoute de vos besoins et de ceux de vos clients', 'L’analyse du bien et de son potentiel', 'Des conseils personnalisés, des propositions d’aménagement et de décoration', 'Des échanges avec vous, l’agent immobilier', 'Une présence humaine aux moments où mon expertise peut faire la différence'])}<p class="chapo">Je souhaite collaborer avec les professionnels de l’immobilier comme une partenaire, en complément de leur métier.</p></section>
+<section class="bloc fonce conclusion"><p>Au plaisir de collaborer avec vous et de donner une nouvelle dimension à vos mandats !</p></section>${suite('/mon-expertise', 'Découvrir mon expertise')}`;
 
-const ia = `${entete('Mon expertise', 'Pourquoi faire appel à une professionnelle plutôt qu’à une simple génération IA ?', 'L’intelligence artificielle produit rapidement des images. Je vous propose une véritable réflexion sur l’aménagement et la valorisation du bien.')}
+const ia = `${entete('Professionnelle ou IA ?', 'Pourquoi faire appel à une professionnelle plutôt qu’à une simple génération IA ?', 'L’intelligence artificielle produit rapidement des images. Je vous propose une véritable réflexion sur l’aménagement et la valorisation du bien.')}
 <section class="bloc">
   <h2>Ce que j’apporte</h2>
-  <div class="grille trois">${[
+  <p class="chapo">Les outils numériques, y compris l’IA, peuvent servir le travail. Ils ne remplacent pas l’expertise, le regard et la réflexion d’une professionnelle.</p>
+  <div class="grille quatre">${[
     ['Les volumes', 'Des visuels qui respectent l’architecture du bien.'],
     ['La cohérence', 'Un aménagement réfléchi pour l’espace réel.'],
     ['Les circulations', 'Des passages qui fonctionnent au quotidien.'],
     ['Le bien existant', 'Ses caractéristiques, ses contraintes et son potentiel.'],
     ['La cible d’acquéreurs', 'Une décoration adaptée au marché immobilier.'],
     ['La personnalisation', 'Des conseils et des ajustements selon votre cahier des charges.'],
+    ['Les espaces et la décoration', 'Une connaissance professionnelle mise au service du bien.'],
+    ['L’accompagnement humain', 'Des échanges et des conseils, au-delà de l’image.'],
   ].map(([t, d], i) => `<div class="argument"><b>${i + 1}.</b><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </section>
 <section class="bloc fonce"><p class="grand">Seul, en quelques minutes, vous obtenez une image. Ensemble, on s’occupe de ce qu’il y a après.</p></section>${suite('/processus', 'Comment ça marche ?')}`;
@@ -130,7 +166,7 @@ const processus = `${entete('Comment ça marche ?', 'Simple et rapide pour votre
   ['Mise en scène digitale', 'Je produis des images réalistes HD.'],
   ['Livraison', 'Vous recevez des visuels prêts à diffuser : sous 7 jours ouvrés (Starter et Complet), sous 5 jours ouvrés avec un abonnement.'],
 ].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Sur place</strong>, pour un échange humain et personnalisé, pour l’aider à confirmer son projet. La contre-visite est offerte.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider.</li><li><strong>Si la projection lui plaît</strong>, je le suis même après la remise des clés : plan d’aménagement, références de mobilier, de matériaux et de couleurs, alternatives selon le budget et conseils personnalisés.</li></ul></div>${deplacement}</section>${suite('/realisations', 'Voir les réalisations')}`;
+<div class="calcul" id="apres"><h3>Et après la projection ?</h3><p>Ma prestation est une valorisation, mais aussi un service. Je peux accompagner l’acquéreur plus loin :</p><ul class="carres"><li><strong>Lors des visites et contre-visites</strong>, je peux être présente à vos côtés pour un échange humain et l’aider à confirmer son projet. Les visites et contre-visites sont offertes partout dans le Puy-de-Dôme.</li><li><strong>S’il hésite</strong>, je réagence la projection selon ses goûts pour l’aider à se décider, dans le cadre de l’aller-retour de modification compris dans la formule.</li>${apresCas.map(t => `<li>${t}</li>`).join('')}</ul></div>${deplacement}</section>${suite('/realisations', 'Voir les réalisations')}`;
 
 const TYPES = [
   ['chambre-avant', 'Appartement ou maison vide', 'Donner des repères de volume et d’usage.'],
@@ -212,7 +248,6 @@ function tableau() {
 }
 
 const abonnements = `<section class="bloc regles" id="abonnements"><div class="encadre">
-  <p class="surtitre">Abonnements</p>
   <h2>Fonctionnement des abonnements</h2>
   <p>Les abonnements sont établis sur une base mensuelle et donnent accès à un nombre défini de réalisations par mois, selon la formule choisie.</p>
   <h3>Utilisation du quota mensuel</h3>
@@ -312,7 +347,7 @@ ${url ? `<link rel="canonical" href="${h(url)}"><meta property="og:url" content=
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
-  <a class="marque" href="/"><strong>${h(C.nom)}</strong><span>Valorisation immobilière digitale</span></a>
+  <a class="marque" href="/"><strong>${h(C.nom)}</strong><span>Valorisation et accompagnement immobilier</span></a>
   <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Navigation principale">
     ${RUBRIQUES.map(([u, c]) => `<a href="/${u}"${fichier === u ? ' aria-current="page"' : ''}>${c}</a>`).join('')}<a class="btn" href="/collaboration">Collaborer</a>
@@ -331,8 +366,9 @@ ${quiz}
 </html>`);
 }
 export const PAGES = [
-  ['index', `Valorisation immobilière digitale pour agences | ${C.nom}`, 'Plans 3D meublés et visuels HD pour les agences immobilières, à la mission ou par abonnement, à Clermont-Ferrand et à distance.', accueil],
+  ['index', `Valorisation et accompagnement immobilier pour agences | ${C.nom}`, 'Mandats exclusifs, valorisation des biens, visites et contre-visites. Plans 3D meublés et visuels HD pour les agences immobilières, à la mission ou par abonnement, à Clermont-Ferrand et à distance.', accueil],
   ['qui-suis-je', `Qui suis-je ? | ${C.nom}`, 'Conseillère en immobilier et décoratrice d’intérieur à Clermont-Ferrand.', qui],
+  ['mon-expertise', `Mon expertise | ${C.nom}`, 'Un accompagnement humain et une expertise complémentaire, du rendez-vous vendeur aux contre-visites.', expertise],
   ['professionnelle-ou-ia', `Professionnelle ou IA ? | ${C.nom}`, 'La valeur d’une prestation accompagnée pour valoriser un bien immobilier.', ia],
   ['processus', `Processus de collaboration | ${C.nom}`, 'Les étapes d’une prestation de valorisation immobilière, de la transmission à la livraison.', processus],
   ['realisations', `Réalisations avant / après | ${C.nom}`, 'Projections 3D et comparatifs avant / après.', realisations],
