@@ -68,7 +68,7 @@ const accueil = `
     <ul class="notions"><li>Prise de mandat exclusif</li><li>Valorisation des biens</li><li>Visites et contre-visites</li><li>Projection acquéreur</li></ul>
     <p class="actions"><a class="btn" href="/mon-expertise">Découvrir mon accompagnement</a> <a class="btn contour" href="/realisations">Voir les réalisations</a></p>
   </div>
-  <div class="hero-visuel"><figure>${image('sejour-ouvert', 'Projection d’un séjour ouvert sur cuisine, mur terracotta et canapé clair', true)}</figure><span class="forme f1" aria-hidden="true"></span><span class="forme f2" aria-hidden="true"></span></div>
+  <div class="hero-visuel"><figure>${image('accueil', 'Tablette affichant les réalisations de Mary Socquard, posée sur une table dans un salon chaleureux décoré de cadres', true)}</figure><span class="forme f1" aria-hidden="true"></span><span class="forme f2" aria-hidden="true"></span></div>
 </section>
 <section class="bloc rubriques">
   <h2>Explorez mes rubriques</h2>
